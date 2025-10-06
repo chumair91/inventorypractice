@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Preview</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 m-0 font-sans">
+    <nav class="flex justify-between items-center bg-gray-800 text-white px-8 py-4 shadow-md">
+        <div class="text-2xl font-bold tracking-wide">Data Preview</div>
+        <form action="/add-product" method="get" class="m-0">
+            <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded-md text-base font-medium shadow hover:bg-blue-700 transition">
+                Add Product
+            </button>
+        </form>
+    </nav>
+
+    <div id="loading" class="flex justify-center items-center h-screen text-xl text-gray-600">
+        Loading data...
+    </div>
+
+    <div id="content" class="flex flex-wrap justify-center gap-6 px-5 pt-8 pb-5 max-w-6xl mx-auto" style="display:none;">
+        <% if (data && data.length > 0) { %>
+            <% data.forEach((item) => { %>
+                <div class="w-72 bg-gradient-to-br from-indigo-100 to-white rounded-2xl p-6 pb-5 shadow-lg text-left transition-transform duration-200 hover:-translate-y-1.5 hover:scale-105 hover:shadow-2xl border border-slate-300 relative overflow-hidden">
+                    <% Object.keys(item).forEach((key) => { %>
+                        <p class="my-2 text-base text-gray-800">
+                            <strong class="text-blue-700"><%= key %>:</strong> <%= item[key] %>
+                        </p>
+                    <% }) %>
+                </div>
+            <% }) %>
+        <% } else { %>
+            <p class="text-gray-500 text-lg">No data available</p>
+        <% } %>
+    </div>
+
+    <script>
+        // Simple loading simulation
+        window.addEventListener('load', () => {
+            document.getElementById('loading').style.display = 'none';
+            document.getElementById('content').style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
